@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monkey Market</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#171a1c">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/public-sans-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/live.css">
+  <script type="module" src="/seat.js"></script>
+</head>
+<body>
+<main class="seat" data-view="wait">
+  <header><b id="seat"></b><span id="time"></span></header>
+  <i class="clock" aria-hidden="true"><i id="clock"></i></i>
+  <section id="wait"><h1 id="head">Finding you a seat</h1><p id="note"></p><button type="button" class="fg-btn" id="home" hidden>Type another code</button></section>
+  <section id="trade" hidden>
+    <h1 id="worth"></h1>
+    <ol id="units" aria-label="Your four units"></ol>
+    <p id="made"></p>
+    <p id="past"></p>
+    <p id="say" class="say" role="status"></p>
+    <div class="moves">
+      <button type="button" class="fg-btn primary" id="take" disabled></button>
+      <div class="price"><button type="button" class="fg-btn" id="less" aria-label="One less">−</button><input type="range" id="price" min="1" max="200" value="100" aria-label="Your price"><button type="button" class="fg-btn" id="more" aria-label="One more">+</button></div>
+      <button type="button" class="fg-btn" id="put"></button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

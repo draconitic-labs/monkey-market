@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monkey Market</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#171a1c">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/public-sans-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/live.css">
+  <script type="module" src="/board.js"></script>
+</head>
+<body>
+<main class="board" data-phase="wait">
+  <header><h1>Monkey Market</h1><p id="join"></p><p id="here"></p></header>
+  <section class="lobby">
+    <div id="qr"></div>
+    <div>
+      <p class="big" id="letters"></p>
+      <p class="how">Buy for less than a thing is worth to you, or sell for more than it costs you, and you keep the difference.</p>
+      <p class="how" id="empty"></p>
+    </div>
+  </section>
+  <section class="floor">
+    <div class="pit"><i class="clock" aria-hidden="true"><i id="clock"></i></i><canvas id="pit" role="img" aria-label="Prices named and trades made, against time"></canvas></div>
+    <div class="side">
+      <dl class="book"><div><dt>Best bid</dt><dd id="bid"></dd></div><div><dt>Best ask</dt><dd id="ask"></dd></div></dl>
+      <p class="count"><b id="time"></b><span id="trades"></span></p>
+      <div class="result"><h2 id="verdict"></h2><p id="average"></p><p id="cross"></p><p id="most"></p></div>
+    </div>
+  </section>
+  <form class="desk" id="desk" hidden>
+    <fieldset class="seg"><legend>Minutes</legend><label><input type="radio" name="seconds" value="60"><span>1</span></label><label><input type="radio" name="seconds" value="120" checked><span>2</span></label><label><input type="radio" name="seconds" value="180"><span>3</span></label></fieldset>
+    <button type="button" class="fg-btn primary" id="open">Open the market</button>
+    <button type="button" class="fg-btn primary" id="same">Same market again</button>
+    <button type="button" class="fg-btn" id="fresh">New market</button>
+    <button type="button" class="fg-btn" id="close">Close the market</button>
+    <button type="button" class="fg-btn" id="alone">Now monkeys alone</button>
+    <button type="button" class="fg-btn" id="curves" aria-pressed="false">Supply and demand</button>
+    <button type="button" class="fg-btn" id="save">Save the trades (CSV)</button>
+  </form>
+  <div class="fg-table-wrap" id="past" hidden><table class="fg-table"><thead><tr><th scope="col">Round</th><th scope="col">Market</th><th scope="col">People</th><th scope="col">Monkeys</th><th scope="col">Trades</th><th scope="col">Average price</th><th scope="col">Share of the money made</th></tr></thead><tbody id="rounds"></tbody></table></div>
+  <p id="say" class="say" role="status"></p>
+</main>
+</body>
+</html>
